@@ -2,46 +2,53 @@
 #include "ui_mainwindow.h"
 #include <QTimer>
 #include <random>
+#include <iostream>
 
-MainWindow::MainWindow(QWidget *parent)
+MainWindow::MainWindow(QWidget * parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    seqSize = 4;
-    std::srand(std::time(nullptr)); // set the seed for the random number generator
-    listenForInput = false;
+    // seqSize = 4;
+    // std::srand(std::time(nullptr)); // set the seed for the random number generator
+    // listenForInput = false;
+    connect(ui->redButton,
+            &QPushButton::clicked,
+            this,
+            []() {
+                std::cout << "Worked" << std::endl;
+    });
 }
 
-void MainWindow::startGame() {
-    generateSequence();
-    emitSequence();
-    listenForInput = true;
-}
+// void MainWindow::startGame() {
+//     generateSequence();
+//     emitSequence();
+//     listenForInput = true;
+// }
 
-// TODO probably move this to model where
-void MainWindow::generateSequence() {
+// // TODO probably move this to model where
+// void MainWindow::generateSequence() {
 
-    // TODO: what we want is in the model we will have some method like setSequence where we pass an int and it will just define the seq for us
-}
+//     // TODO: what we want is in the model we will have some method like setSequence where we pass an int and it will just define the seq for us
+// }
 
-void MainWindow::emitSequence() {
-    QTimer timer;
-    // This is where we need to understand if we're going to emit a array of signals or if we're going to use singleShot to call
-    // a slot after a predetermined time
-}
+// void MainWindow::emitSequence() {
+//     QTimer timer;
+//     // This is where we need to understand if we're going to emit a array of signals or if we're going to use singleShot to call
+//     // a slot after a predetermined time
+// }
 
-// slot connected to the button
-void MainWindow::redButtonSlot() {
-    // if seq is running and we dont want input just return
-    if(!listenForInput) return;
-    // check if this input matches next in sequence of model
-    // will this return an int or different type?
-    int nextInSeq = model.nextInSequence();
-    // match against this nextInSeq value
-        // if !match ...
-        // if match ...
-}
+// // slot connected to the button
+// void MainWindow::redButtonSlot() {
+//     // if seq is running and we dont want input just return
+//     if(!listenForInput) return;
+//     // check if this input matches next in sequence of model
+//     // will this return an int or different type?
+//     int nextInSeq = model.nextInSequence();
+//     // match against this nextInSeq value
+//         // if !match ...
+//         // if match ...
+// }
 
 // MainWindow::startGame() {
 //     // set output sequence in model

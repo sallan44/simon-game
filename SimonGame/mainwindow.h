@@ -20,7 +20,7 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    MemoryModel model;
-    int seqSize;
+    MemoryModel * model;
+    //int seqSize;
 };
 #endif // MAINWINDOW_H
