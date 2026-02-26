@@ -10,10 +10,6 @@ MainWindow::MainWindow(QWidget * parent)
 
     ui->setupUi(this);
     model = new MemoryModel();
-    // connect(ui->redButton,
-    //         &QPushButton::clicked,
-    //         model,
-    //         &MemoryModel::addToSequence);
     connect(ui->redButton,
             &QPushButton::clicked,
             model,
@@ -22,6 +18,14 @@ MainWindow::MainWindow(QWidget * parent)
             &QPushButton::clicked,
             model,
             &MemoryModel::handleBlueClick);
+    connect(model,
+            &MemoryModel::flashRed,
+            ui->redButton,
+            &QPushButton::setEnabled);
+    connect(model,
+            &MemoryModel::flashBlue,
+            ui->blueButton,
+            &QPushButton::setEnabled);
 
 }
 

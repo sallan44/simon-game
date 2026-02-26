@@ -16,6 +16,8 @@ private:
     int index = 0;
     //std::function<void()>
 
+    void addToSequence(int randInt);
+
 public:
 
     MemoryModel(QObject * parent = nullptr);
@@ -23,16 +25,15 @@ public:
     void clearMemory();
 
 public slots:
-    void addToSequence();
     void handleRedClick();
     void handleBlueClick();
 
-    void lightBlueButton();
-
-    void lightRedButton();
-
-public signals:
+signals:
     void gameOver();
+
+    void flashRed();
+
+    void flashBlue();
 
 };
 

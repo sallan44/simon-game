@@ -1,8 +1,11 @@
 #include "memorymodel.h"
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+// #include <random>
 
 MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
-
+    std::srand(std::time(nullptr));
 }
 
 void MemoryModel::handleRedClick(){
@@ -10,38 +13,41 @@ void MemoryModel::handleRedClick(){
         emit MemoryModel::gameOver();
     }
     // if we've hit the end of the round, restart with new seq
-    if(index < lightUpOrder.size()-1) {
-        addToSequence();
+    if(index == lightUpOrder.size()-1) {
+        addToSequence((std::rand() % 2) -1);
         index=0;
     }
 
     //if not end of round and success then proceed
+    //also remember to update progress bar
     index++;
 }
 
 void MemoryModel::handleBlueClick(){
     if(lightUpOrder.at(index) != 1) {
-        // if error happens, emit gameOver signal
-        std::cout<<"Error"<<std::endl;
+        emit MemoryModel::gameOver();
     }
-    // if(we've hit the end, successfully increment the round (emit success())
-    if(index < lightUpOrder.size()-1) index++;
+    // if we've hit the end of the round, restart with new seq
+    if(index == lightUpOrder.size()-1) {
+        addToSequence((std::rand() % 2) -1);
+        index=0;
+    }
 
-    //onSuccess, update progress bar
-    std::cout<<index<<std::endl;
-
+    //if not end of round and success then proceed
+    //also remember to update progress bar
+    index++;
 }
 
-void MemoryModel::lightBlueButton(){
-    //add signal/slot to memory vector for rememebring order
+void updateRed(){
+    emit flashRed();
 }
 
-void MemoryModel::lightRedButton(){
-    //add signal/slot to memory vector for rememebring order
+void updateBlue(){
+    emit flashRed();
 }
 
-void MemoryModel::addToSequence(){
+void MemoryModel::addToSequence(int randInt){
     //add signal/slot to memory vector for rememebring order
-    lightUpOrder.push_back(1);
+    lightUpOrder.push_back(randInt);
     std::cout << lightUpOrder.size() << std::endl;
 }
