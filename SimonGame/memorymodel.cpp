@@ -1,6 +1,8 @@
 #include "memorymodel.h"
 
-MemoryModel::MemoryModel() {}
+MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
+
+}
 
 void MemoryModel::clickBlueButton(){
     //add signal/slot to memory vector for rememebring order

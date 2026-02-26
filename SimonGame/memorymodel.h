@@ -3,14 +3,18 @@
 
 #include <vector>
 #include <functional>
+#include <QObject>
 
-class MemoryModel
+class MemoryModel : public QObject
 {
+    Q_OBJECT
+
+private:
     std::vector<std::function<void()>> lightUpOrder;
 
 public:
 
-    MemoryModel();
+    MemoryModel(QObject * parent = nullptr);
 
     void clickBlueButton();
 
