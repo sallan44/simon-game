@@ -4,11 +4,11 @@ MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
 
 }
 
-void MemoryModel::clickBlueButton(){
+void MemoryModel::lightBlueButton(){
     //add signal/slot to memory vector for rememebring order
 }
 
-void MemoryModel::clickRedButton(){
+void MemoryModel::lightRedButton(){
     //add signal/slot to memory vector for rememebring order
 }
 
@@ -18,4 +18,8 @@ void MemoryModel::addToSequence(std::function<void()>){
 
 void MemoryModel::clearMemory(){
     // lightUpOrder.clear();
+}
+
+int MemoryModel::sizeOf(){
+    return lightUpOrder.size();
 }
