@@ -24,7 +24,7 @@ class Ui_MainWindow
 {
 public:
     QWidget *centralwidget;
-    QPushButton *pushButton_2;
+    QPushButton *blueButton;
     QPushButton *redButton;
     QProgressBar *progressBar;
     QMenuBar *menubar;
@@ -37,10 +37,10 @@ public:
         MainWindow->resize(800, 600);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
-        pushButton_2 = new QPushButton(centralwidget);
-        pushButton_2->setObjectName("pushButton_2");
-        pushButton_2->setGeometry(QRect(450, 280, 321, 171));
-        pushButton_2->setStyleSheet(QString::fromUtf8("QPushButton {\n"
+        blueButton = new QPushButton(centralwidget);
+        blueButton->setObjectName("pushButton_2");
+        blueButton->setGeometry(QRect(450, 280, 321, 171));
+        blueButton->setStyleSheet(QString::fromUtf8("QPushButton {\n"
 "    background-color: blue;\n"
 "    color: white;\n"
 "    border: none;\n"
@@ -94,7 +94,7 @@ public:
     void retranslateUi(QMainWindow *MainWindow)
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
-        pushButton_2->setText(QString());
+        blueButton->setText(QString());
         redButton->setText(QString());
     } // retranslateUi
 

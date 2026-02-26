@@ -12,7 +12,8 @@ class MemoryModel : public QObject
 private:
     // first scenario add red slot and blue slot x2
     //
-    std::vector<int> lightUpOrder;
+    std::vector<int> lightUpOrder = {0,1,0};
+    int index = 0;
     //std::function<void()>
 
 public:
@@ -23,10 +24,15 @@ public:
 
 public slots:
     void addToSequence();
+    void handleRedClick();
+    void handleBlueClick();
 
     void lightBlueButton();
 
     void lightRedButton();
+
+public signals:
+    void gameOver();
 
 };
 
