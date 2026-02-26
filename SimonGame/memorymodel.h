@@ -27,6 +27,8 @@ public:
 public slots:
     void handleRedClick();
     void handleBlueClick();
+    void updateRed();
+    void updateBlue();
 
 signals:
     void gameOver();

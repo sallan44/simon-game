@@ -22,5 +22,9 @@ private:
     Ui::MainWindow *ui;
     MemoryModel * model;
     //int seqSize;
+
+public slots:
+
+
 };
 #endif // MAINWINDOW_H
