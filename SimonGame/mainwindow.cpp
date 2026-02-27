@@ -39,15 +39,15 @@ MainWindow::MainWindow(QWidget * parent)
             model,
             &MemoryModel::getFlashes);
 
-    disables buttons when next sequence starts flashing
-    connect(model,
-            &MemoryModel::nextSequence,
-            this,
-            [this] ()
-            {
-                ui->redButton->setEnabled(false);
-                ui->blueButton->setEnabled(false);
-            });
+    // disables buttons when next sequence starts flashing
+    // connect(model,
+    //         &MemoryModel::nextSequence,
+    //         this,
+    //         [this] ()
+    //         {
+    //             ui->redButton->setEnabled(false);
+    //             ui->blueButton->setEnabled(false);
+    //         });
 
     //model to view to flash light sequence (red)
     connect(model,
@@ -77,17 +77,15 @@ MainWindow::MainWindow(QWidget * parent)
                 });
             });
 
-    enables buttons when sequence is done flashing
-    connect(model,
-            &MemoryModel::enableButtons,
-            this,
-            [this] ()
-            {
-                ui->redButton->setEnabled(true);
-                ui->blueButton->setEnabled(true);
-            });
-
-
+    // enables buttons when sequence is done flashing
+    // connect(model,
+    //         &MemoryModel::enableButtons,
+    //         this,
+    //         [this] ()
+    //         {
+    //             ui->redButton->setEnabled(true);
+    //             ui->blueButton->setEnabled(true);
+    //         });
 
 }
 

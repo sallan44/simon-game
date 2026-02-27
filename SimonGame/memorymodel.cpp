@@ -69,7 +69,7 @@ void MemoryModel::getFlashes(){
         //need to use something to change speed if timer here
         delay += 1000;
     }
-    // emit enableButtons();
+    //emit enableButtons();
 }
 
 void MemoryModel::callFlashRed(){
@@ -80,9 +80,12 @@ void MemoryModel::callFlashBlue(){
     emit flashBlue();
 }
 
-void MemoryModel::gameOver(){
+// void MemoryModel::gameOver(){
+
+    //add some sort of message to screen
+
     //may not even need to clear memory because I'm not sure if spec says we should be able to click start again or not
     //lightUpOrder.erase(lightUpOrder.begin() + 4, lightUpOrder.end());
-    //could just ue this if we want to clear entire thing
+    //could just use this if we want to clear entire thing
     //lightUpOrder.clear();
-}
+// }

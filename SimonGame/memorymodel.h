@@ -69,7 +69,7 @@ signals:
     /**
      * @brief Enables buttons for use after sequence flashes
      */
-    // void enableButtons();
+    void enableButtons();
 
     /**
      * @brief Signals view to flash red light during sequence
@@ -84,7 +84,7 @@ signals:
     /**
      * @brief Resets light memmory when user messes up
      */
-    void gameOver();
+    // void gameOver();
 
 };
 

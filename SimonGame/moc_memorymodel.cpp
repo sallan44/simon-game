@@ -41,9 +41,9 @@ template <> constexpr inline auto MemoryModel::qt_create_metaobjectdata<qt_meta_
         "MemoryModel",
         "nextSequence",
         "",
+        "enableButtons",
         "flashRed",
         "flashBlue",
-        "gameOver",
         "handleRedClick",
         "handleBlueClick",
         "getFlashes",
@@ -54,11 +54,11 @@ template <> constexpr inline auto MemoryModel::qt_create_metaobjectdata<qt_meta_
     QtMocHelpers::UintData qt_methods {
         // Signal 'nextSequence'
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'flashRed'
+        // Signal 'enableButtons'
         QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'flashBlue'
+        // Signal 'flashRed'
         QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'gameOver'
+        // Signal 'flashBlue'
         QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'handleRedClick'
         QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPublic, QMetaType::Void),
@@ -94,9 +94,9 @@ void MemoryModel::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->nextSequence(); break;
-        case 1: _t->flashRed(); break;
-        case 2: _t->flashBlue(); break;
-        case 3: _t->gameOver(); break;
+        case 1: _t->enableButtons(); break;
+        case 2: _t->flashRed(); break;
+        case 3: _t->flashBlue(); break;
         case 4: _t->handleRedClick(); break;
         case 5: _t->handleBlueClick(); break;
         case 6: _t->getFlashes(); break;
@@ -108,11 +108,11 @@ void MemoryModel::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::nextSequence, 0))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::flashRed, 1))
+        if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::enableButtons, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::flashBlue, 2))
+        if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::flashRed, 2))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::gameOver, 3))
+        if (QtMocHelpers::indexOfMethod<void (MemoryModel::*)()>(_a, &MemoryModel::flashBlue, 3))
             return;
     }
 }
@@ -155,19 +155,19 @@ void MemoryModel::nextSequence()
 }
 
 // SIGNAL 1
-void MemoryModel::flashRed()
+void MemoryModel::enableButtons()
 {
     QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
 }
 
 // SIGNAL 2
-void MemoryModel::flashBlue()
+void MemoryModel::flashRed()
 {
     QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 
 // SIGNAL 3
-void MemoryModel::gameOver()
+void MemoryModel::flashBlue()
 {
     QMetaObject::activate(this, &staticMetaObject, 3, nullptr);
 }
