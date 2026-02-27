@@ -276,6 +276,7 @@ DIST          = ../../../Qt/6.10.2/macos/mkspecs/features/spec_pre.prf \
 		../../../Qt/6.10.2/macos/mkspecs/features/qt_config.prf \
 		../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf \
 		../../../Qt/6.10.2/macos/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		../../../Qt/6.10.2/macos/mkspecs/features/exclusive_builds.prf \
 		../../../Qt/6.10.2/macos/mkspecs/features/mac/sdk.prf \
 		../../../Qt/6.10.2/macos/mkspecs/features/toolchain.prf \
@@ -317,7 +318,7 @@ TARGET        = SimonGame.app/Contents/MacOS/SimonGame
 EXPORT_QMAKE_MAC_SDK = macosx
 EXPORT_QMAKE_MAC_SDK_VERSION = 26.2
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Applications/Xcode.app/Contents/Developer
-EXPORT__QMAKE_STASH_ = 
+EXPORT__QMAKE_STASH_ = /Users/samuelallan/CS3505/cs3505-assignment6-sallan44/SimonGame/.qmake.stash
 EXPORT_VALID_ARCHS = x86_64 arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
@@ -548,6 +549,7 @@ Makefile: SimonGame.pro ../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf .
 		../../../Qt/6.10.2/macos/mkspecs/features/qt_config.prf \
 		../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf \
 		../../../Qt/6.10.2/macos/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		../../../Qt/6.10.2/macos/mkspecs/features/exclusive_builds.prf \
 		../../../Qt/6.10.2/macos/mkspecs/features/mac/sdk.prf \
 		../../../Qt/6.10.2/macos/mkspecs/features/toolchain.prf \
@@ -797,6 +799,7 @@ Makefile: SimonGame.pro ../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf .
 ../../../Qt/6.10.2/macos/mkspecs/features/qt_config.prf:
 ../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf:
 ../../../Qt/6.10.2/macos/mkspecs/features/spec_post.prf:
+.qmake.stash:
 ../../../Qt/6.10.2/macos/mkspecs/features/exclusive_builds.prf:
 ../../../Qt/6.10.2/macos/mkspecs/features/mac/sdk.prf:
 ../../../Qt/6.10.2/macos/mkspecs/features/toolchain.prf:
@@ -866,6 +869,7 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) -r SimonGame.app
+	-$(DEL_FILE) .qmake.stash
 	-$(DEL_FILE) Makefile
 
 

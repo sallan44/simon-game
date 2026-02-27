@@ -15,15 +15,24 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
+
+    /**
+     * @brief MainWindow
+     * @param parent
+     */
     MainWindow(QWidget *parent = nullptr);
+
+    /**
+     * @brief Destructor
+     */
     ~MainWindow();
 
 private:
-    Ui::MainWindow *ui;
-    MemoryModel * model;
-    //int seqSize;
 
-public slots:
+    Ui::MainWindow *ui;
+
+    //Objects to store game model
+    MemoryModel * model;
 
 
 };

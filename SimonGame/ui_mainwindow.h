@@ -27,6 +27,7 @@ public:
     QPushButton *blueButton;
     QPushButton *redButton;
     QProgressBar *progressBar;
+    QPushButton *startButton;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -38,7 +39,7 @@ public:
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         blueButton = new QPushButton(centralwidget);
-        blueButton->setObjectName("pushButton_2");
+        blueButton->setObjectName("blueButton");
         blueButton->setGeometry(QRect(450, 280, 321, 171));
         blueButton->setStyleSheet(QString::fromUtf8("QPushButton {\n"
 "    background-color: blue;\n"
@@ -77,6 +78,9 @@ public:
         progressBar->setObjectName("progressBar");
         progressBar->setGeometry(QRect(250, 200, 301, 61));
         progressBar->setValue(24);
+        startButton = new QPushButton(centralwidget);
+        startButton->setObjectName("startButton");
+        startButton->setGeometry(QRect(280, 60, 231, 91));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -96,6 +100,7 @@ public:
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         blueButton->setText(QString());
         redButton->setText(QString());
+        startButton->setText(QCoreApplication::translate("MainWindow", "Start", nullptr));
     } // retranslateUi
 
 };
