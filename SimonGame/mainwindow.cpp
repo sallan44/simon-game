@@ -19,25 +19,36 @@ MainWindow::MainWindow(QWidget * parent)
     connect(ui->startButton,
             &QPushButton::clicked,
             model,
-            &MemoryModel::getFlashes);
+            &MemoryModel::startGame);
+
+    connect(this,
+            &MainWindow::colorSelected,
+            model,
+            &MemoryModel::handleInput);
 
     //handles checking user input for red click
     connect(ui->redButton,
             &QPushButton::clicked,
-            model,
-            &MemoryModel::handleRedClick);
+            this,
+            [this] ()
+            {
+                emit colorSelected(MemoryModel::RED);
+            });
 
-    //handles checking user input for red click
+    //handles checking user input for blue click
     connect(ui->blueButton,
             &QPushButton::clicked,
-            model,
-            &MemoryModel::handleBlueClick);
+            this,
+            [this] ()
+            {
+                emit colorSelected(MemoryModel::BLUE);
+            });
 
     //handles start of next sequence after user get it correct
     connect(model,
             &MemoryModel::nextSequence,
             model,
-            &MemoryModel::getFlashes);
+            &MemoryModel::startGame);
 
     // disables buttons when next sequence starts flashing
     // connect(model,
@@ -49,33 +60,10 @@ MainWindow::MainWindow(QWidget * parent)
     //             ui->blueButton->setEnabled(false);
     //         });
 
-    //model to view to flash light sequence (red)
     connect(model,
-            &MemoryModel::flashRed,
+            &MemoryModel::flashColor,
             this,
-            [this] ()
-            {
-                ui -> redButton -> setStyleSheet("background-color: yellow");
-                //need to make time speed up here (this is how long it flashes on screen)
-                QTimer::singleShot(500, this, [this]()
-                {
-                    ui -> redButton -> setStyleSheet("background-color: red");
-                });
-            });
-
-    //model to view to flash light sequence (blue)
-    connect(model,
-            &MemoryModel::flashBlue,
-            this,
-            [this] ()
-            {
-                ui -> blueButton -> setStyleSheet("background-color: yellow");
-                //need to make time speed up here (this is how long it flashes on screen)
-                QTimer::singleShot(400, this, [this]()
-                {
-                    ui -> blueButton -> setStyleSheet("background-color: blue");
-                });
-            });
+            &MainWindow::flashColor);
 
     // enables buttons when sequence is done flashing
     // connect(model,
@@ -86,7 +74,17 @@ MainWindow::MainWindow(QWidget * parent)
     //             ui->redButton->setEnabled(true);
     //             ui->blueButton->setEnabled(true);
     //         });
+}
 
+void MainWindow::flashColor(MemoryModel::Color color) {
+    QPushButton *button = (color == MemoryModel::RED) ? ui->redButton : ui->blueButton;
+    const QString baseColor = (color == MemoryModel::RED) ? "red" : "blue";
+
+    button->setStyleSheet("background-color: yellow");
+    QTimer::singleShot(model->getDelay(), this, [button, baseColor]()
+    {
+        button->setStyleSheet("background-color: " + baseColor);
+    });
 }
 
 MainWindow::~MainWindow()

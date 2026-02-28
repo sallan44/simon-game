@@ -2,7 +2,6 @@
 #define MEMORYMODEL_H
 
 #include <vector>
-#include <functional>
 #include <QObject>
 
 /**
@@ -13,50 +12,69 @@ class MemoryModel : public QObject
 {
     Q_OBJECT
 
-private:
-
-    //vector to store history of lights in sequence (first five hard-coded for now)
-    std::vector<int> lightUpOrder = {0, 1, 0, 0, 1};
-
-    //Stored index to compare user clicks
-    int index = 0;
-
+// redefined public as types need to be above anything that uses types such as lightUpOrder
 public:
+    // ----------------------------------------------------------------------------
+    // TYPES
+    // ----------------------------------------------------------------------------
+    enum Color {RED, BLUE};
+    Q_ENUM(Color)
 
+    // ----------------------------------------------------------------------------
+    // CONSTRUCTOR
+    // ----------------------------------------------------------------------------
     /**
      * @brief Constuctor
      * @param parent QObject The Model inherits from to allow access for signals and slots
      */
     MemoryModel(QObject * parent = nullptr);
 
+    // ----------------------------------------------------------------------------
+    // METHODS
+    // ----------------------------------------------------------------------------
+    int getDelay() const { return delay; }
+
+private:
+    // ----------------------------------------------------------------------------
+    // TYPES
+    // ----------------------------------------------------------------------------
+    enum State {DISPLAYING_SEQUENCE, LISTENING, GAME_OVER};
+    Q_ENUM(State)
+
+    // ----------------------------------------------------------------------------
+    // MEMBER VARIABLES
+    // ----------------------------------------------------------------------------
+    //vector to store history of lights in sequence (first five hard-coded for now)
+    std::vector<Color> lightUpOrder;
+    //Stored index to compare user clicks
+    int index = 0;
+    int score = 0;
+    int delay = 1000; // delay between flashes in milliseconds
+    State state = GAME_OVER;
+
+    // ----------------------------------------------------------------------------
+    // METHODS
+    // ----------------------------------------------------------------------------
+    void displaySequence();
+
+
 public slots:
 
     /**
      * @brief Checks when user clicking red button matches next slot in light history
      */
-    void handleRedClick();
+    void handleInput(MemoryModel::Color color);
 
     /**
      * @brief Checks when user clicking blue button matches next slot in light history
      */
-    void handleBlueClick();
+    // void handleBlueClick();
 
     /**
      * @brief Loops through item in the memory vector instance and calls another slot using a QTImer
      * to emit a signal for flashing the light sequence on the screen
      */
-    void getFlashes();
-
-    /**
-     * @brief Slot for calling flashRed signal for view
-     */
-    void callFlashRed();
-
-    /**
-     * @brief Slot for calling flashBlue signal for view
-     */
-    void callFlashBlue();
-
+    void startGame();
 
 signals:
     //void gameOver();
@@ -72,14 +90,9 @@ signals:
     void enableButtons();
 
     /**
-     * @brief Signals view to flash red light during sequence
+     * @brief Signals view to flash red light during sequence - only needed for connection to view
      */
-    void flashRed();
-
-    /**
-     * @brief Signals view to flash blue light during sequence
-     */
-    void flashBlue();
+    void flashColor(MemoryModel::Color color) {};
 
     /**
      * @brief Resets light memmory when user messes up

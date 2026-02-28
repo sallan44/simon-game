@@ -34,6 +34,12 @@ private:
     //Objects to store game model
     MemoryModel * model;
 
+public slots:
+    void flashColor(MemoryModel::Color color);
+
+signals:
+    void colorSelected(MemoryModel::Color color);
+
 
 };
 #endif // MAINWINDOW_H
