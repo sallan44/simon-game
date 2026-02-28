@@ -9,27 +9,42 @@
 // ----------------------------------------------------------------------------
 MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
     std::srand(std::time(nullptr));
-    lightUpOrder.push_back(static_cast<Color>((std::rand()%2)-1)); // start with a sequence of size 1 with random number of 1 or 0
 }
 
 // ----------------------------------------------------------------------------
 // METHODS
 // ----------------------------------------------------------------------------
 void MemoryModel::displaySequence(){
+    int totalDelay = 0;
+
     for (Color light : lightUpOrder){
-        if (light == Color::RED){
-            QTimer::singleShot(delay, this, [this](){ emit flashColor(Color::RED); });
-        } else {
-            QTimer::singleShot(delay, this, [this](){ emit flashColor(Color::BLUE); });
-        }
+        QTimer::singleShot(totalDelay, this, [this, light]()
+                           {
+                               emit flashColor(light);
+                           });
+        totalDelay += delay;
     }
+
+    QTimer::singleShot(totalDelay, this, [this]()
+                       {
+                           index = 0;
+                           state = State::LISTENING;
+                           emit enableButtons();
+                       });
 }
 
 // ----------------------------------------------------------------------------
 // SLOTS
 // ----------------------------------------------------------------------------
 void MemoryModel::startGame(){
-    if(state != State::GAME_OVER) return; // only start game if it's not started.
+    lightUpOrder.clear();
+    lightUpOrder.push_back(static_cast<Color>(std::rand() % 2));
+    index = 0;
+    score = 0;
+    playSequence();
+}
+
+void MemoryModel::playSequence(){
     state = State::DISPLAYING_SEQUENCE;
     displaySequence();
 }
@@ -40,6 +55,7 @@ void MemoryModel::handleInput(MemoryModel::Color color){
     if(lightUpOrder.at(index) != color) {
         state = State::GAME_OVER;
         qDebug() << "Game Over";
+        return;
     }
     // if we've hit the end of the round, restart with new seq
     if(index == (int)lightUpOrder.size()-1) {
@@ -47,11 +63,11 @@ void MemoryModel::handleInput(MemoryModel::Color color){
         int randomNumber = std::rand() % 2;
         lightUpOrder.push_back(static_cast<Color>(randomNumber));
 
+        score++;
         index = 0; //reset index
-        state = State::DISPLAYING_SEQUENCE;
         emit nextSequence();
     } 
-    else index++; // else, proceed.
+    else index++;
 }
 
 // void MemoryModel::gameOver(){

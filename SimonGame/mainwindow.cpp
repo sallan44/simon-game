@@ -48,7 +48,7 @@ MainWindow::MainWindow(QWidget * parent)
     connect(model,
             &MemoryModel::nextSequence,
             model,
-            &MemoryModel::startGame);
+            &MemoryModel::playSequence);
 
     // disables buttons when next sequence starts flashing
     // connect(model,
@@ -79,9 +79,10 @@ MainWindow::MainWindow(QWidget * parent)
 void MainWindow::flashColor(MemoryModel::Color color) {
     QPushButton *button = (color == MemoryModel::RED) ? ui->redButton : ui->blueButton;
     const QString baseColor = (color == MemoryModel::RED) ? "red" : "blue";
+    const int flashDuration = model->getDelay() / 2;
 
     button->setStyleSheet("background-color: yellow");
-    QTimer::singleShot(model->getDelay(), this, [button, baseColor]()
+    QTimer::singleShot(flashDuration, this, [button, baseColor]()
     {
         button->setStyleSheet("background-color: " + baseColor);
     });

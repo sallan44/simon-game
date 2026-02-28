@@ -76,6 +76,11 @@ public slots:
      */
     void startGame();
 
+    /**
+     * @brief Plays the current light sequence for a round.
+     */
+    void playSequence();
+
 signals:
     //void gameOver();
 
