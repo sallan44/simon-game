@@ -92,7 +92,7 @@ signals:
     /**
      * @brief Signals view to flash red light during sequence - only needed for connection to view
      */
-    void flashColor(MemoryModel::Color color) {};
+    void flashColor(MemoryModel::Color color);
 
     /**
      * @brief Resets light memmory when user messes up
