@@ -36,10 +36,10 @@ private:
 
 public slots:
     void flashColor(MemoryModel::Color color);
+    void handleGameOver();
 
 signals:
     void colorSelected(MemoryModel::Color color);
-
 
 };
 #endif // MAINWINDOW_H

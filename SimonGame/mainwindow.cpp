@@ -1,25 +1,39 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QTimer>
-#include <iostream>
 
+//TODO: Hook up progress bar
+//TODO: Display game over message
+//TODO: Show score?
+//TODO: make look good
+//TODO: Add twist (audio?)
+//TODO: remove slight delay after displaying sequence and accepting input
 MainWindow::MainWindow(QWidget * parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
 
     ui->setupUi(this);
-    // ui->redButton->setEnabled(false);
-    // ui->blueButton->setEnabled(false);
+    ui->redButton->setEnabled(false);
+    ui->blueButton->setEnabled(false);
     model = new MemoryModel();
-
-    //IDEA: don't forget to diable buttons when sequence is flashing
 
     //starts first sequence when clicking start
     connect(ui->startButton,
             &QPushButton::clicked,
             model,
             &MemoryModel::startGame);
+    // disable start button on press
+    connect(ui->startButton,
+            &QPushButton::clicked,
+            model,
+            [this](){
+                ui->startButton->setDisabled(true);
+            });
+    connect(model,
+            &MemoryModel::gameOver,
+            this,
+            &MainWindow::handleGameOver);
 
     connect(this,
             &MainWindow::colorSelected,
@@ -28,52 +42,55 @@ MainWindow::MainWindow(QWidget * parent)
 
     //handles checking user input for red click
     connect(ui->redButton,
-            &QPushButton::clicked,
+            &QPushButton::pressed,
             this,
             [this] ()
             {
+                ui->redButton->setStyleSheet("background-color: yellow");
+            });
+    connect(ui->redButton,
+            &QPushButton::released,
+            this,
+            [this] () {
+                ui->redButton->setStyleSheet("background-color: red");
                 emit colorSelected(MemoryModel::RED);
             });
 
     //handles checking user input for blue click
     connect(ui->blueButton,
-            &QPushButton::clicked,
+            &QPushButton::pressed,
             this,
-            [this] ()
-            {
+            [this] () {
+                ui->blueButton->setStyleSheet("background-color: yellow");
+            });
+    connect(ui->blueButton,
+            &QPushButton::released,
+            this,
+            [this] () {
+                ui->blueButton->setStyleSheet("background-color: blue");
                 emit colorSelected(MemoryModel::BLUE);
             });
 
     //handles start of next sequence after user get it correct
     connect(model,
             &MemoryModel::nextSequence,
-            model,
-            &MemoryModel::playSequence);
-
-    // disables buttons when next sequence starts flashing
-    // connect(model,
-    //         &MemoryModel::nextSequence,
-    //         this,
-    //         [this] ()
-    //         {
-    //             ui->redButton->setEnabled(false);
-    //             ui->blueButton->setEnabled(false);
-    //         });
+            this,
+            [this](){
+                ui->redButton->setDisabled(true);
+                ui->blueButton->setDisabled(true);
+            });
+    connect(model,
+            &MemoryModel::postSequence,
+            this,
+            [this](){
+                ui->redButton->setEnabled(true);
+                ui->blueButton->setEnabled(true);
+            });
 
     connect(model,
             &MemoryModel::flashColor,
             this,
             &MainWindow::flashColor);
-
-    // enables buttons when sequence is done flashing
-    // connect(model,
-    //         &MemoryModel::enableButtons,
-    //         this,
-    //         [this] ()
-    //         {
-    //             ui->redButton->setEnabled(true);
-    //             ui->blueButton->setEnabled(true);
-    //         });
 }
 
 void MainWindow::flashColor(MemoryModel::Color color) {
@@ -86,6 +103,12 @@ void MainWindow::flashColor(MemoryModel::Color color) {
     {
         button->setStyleSheet("background-color: " + baseColor);
     });
+}
+
+void MainWindow::handleGameOver(){
+    ui->startButton->setEnabled(true);
+    ui->blueButton->setDisabled(true);
+    ui->redButton->setDisabled(true);
 }
 
 MainWindow::~MainWindow()

@@ -12,28 +12,6 @@ MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
 }
 
 // ----------------------------------------------------------------------------
-// METHODS
-// ----------------------------------------------------------------------------
-void MemoryModel::displaySequence(){
-    int totalDelay = 0;
-
-    for (Color light : lightUpOrder){
-        QTimer::singleShot(totalDelay, this, [this, light]()
-                           {
-                               emit flashColor(light);
-                           });
-        totalDelay += delay;
-    }
-
-    QTimer::singleShot(totalDelay, this, [this]()
-                       {
-                           index = 0;
-                           state = State::LISTENING;
-                           emit enableButtons();
-                       });
-}
-
-// ----------------------------------------------------------------------------
 // SLOTS
 // ----------------------------------------------------------------------------
 void MemoryModel::startGame(){
@@ -41,12 +19,8 @@ void MemoryModel::startGame(){
     lightUpOrder.push_back(static_cast<Color>(std::rand() % 2));
     index = 0;
     score = 0;
+    state = State::GAME_OVER;
     playSequence();
-}
-
-void MemoryModel::playSequence(){
-    state = State::DISPLAYING_SEQUENCE;
-    displaySequence();
 }
 
 void MemoryModel::handleInput(MemoryModel::Color color){
@@ -54,6 +28,7 @@ void MemoryModel::handleInput(MemoryModel::Color color){
     if(state != State::LISTENING) return; // if we're not listening for input, then do nothing.
     if(lightUpOrder.at(index) != color) {
         state = State::GAME_OVER;
+        emit gameOver();
         qDebug() << "Game Over";
         return;
     }
@@ -61,21 +36,35 @@ void MemoryModel::handleInput(MemoryModel::Color color){
     if(index == (int)lightUpOrder.size()-1) {
         //add new random light to sequence
         int randomNumber = std::rand() % 2;
+        qDebug() << "random number being pushed: " << randomNumber;
         lightUpOrder.push_back(static_cast<Color>(randomNumber));
 
         score++;
-        index = 0; //reset index
-        emit nextSequence();
+        playSequence();
     } 
     else index++;
 }
 
-// void MemoryModel::gameOver(){
+void MemoryModel::playSequence(){
+    state = State::DISPLAYING_SEQUENCE;
+    index = 0;
+    emit nextSequence();
+    QTimer::singleShot(sequenceStartDelay, this, &MemoryModel::displaySequence);
+}
 
-    //add some sort of message to screen
+void MemoryModel::displaySequence(){
+    int totalDelay = 0;
 
-    //may not even need to clear memory because I'm not sure if spec says we should be able to click start again or not
-    //lightUpOrder.erase(lightUpOrder.begin() + 4, lightUpOrder.end());
-    //could just use this if we want to clear entire thing
-    //lightUpOrder.clear();
-// }
+    for (Color light : lightUpOrder){
+        QTimer::singleShot(totalDelay, this, [this, light]() {
+           emit flashColor(light);
+        });
+        totalDelay += delay;
+    }
+
+    QTimer::singleShot(totalDelay + inputEnableDelay, this, [this]() {
+       index = 0;
+       state = State::LISTENING;
+       emit postSequence();
+    });
+}

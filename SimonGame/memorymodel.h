@@ -33,6 +33,7 @@ public:
     // METHODS
     // ----------------------------------------------------------------------------
     int getDelay() const { return delay; }
+    int getSize() const { return lightUpOrder.size(); }
 
 private:
     // ----------------------------------------------------------------------------
@@ -50,13 +51,9 @@ private:
     int index = 0;
     int score = 0;
     int delay = 1000; // delay between flashes in milliseconds
+    int sequenceStartDelay = 500; // delay before showing the next round's sequence
+    int inputEnableDelay = 0; // delay after the last flash before listening
     State state = GAME_OVER;
-
-    // ----------------------------------------------------------------------------
-    // METHODS
-    // ----------------------------------------------------------------------------
-    void displaySequence();
-
 
 public slots:
 
@@ -64,11 +61,6 @@ public slots:
      * @brief Checks when user clicking red button matches next slot in light history
      */
     void handleInput(MemoryModel::Color color);
-
-    /**
-     * @brief Checks when user clicking blue button matches next slot in light history
-     */
-    // void handleBlueClick();
 
     /**
      * @brief Loops through item in the memory vector instance and calls another slot using a QTImer
@@ -81,28 +73,25 @@ public slots:
      */
     void playSequence();
 
+    void displaySequence();
+
 signals:
-    //void gameOver();
+    void gameOver();
 
     /**
-     * @brief Calls next sequence to the view
+     * @brief Tell the view that we are going to do the next sequence
      */
     void nextSequence();
 
     /**
-     * @brief Enables buttons for use after sequence flashes
+     * @brief Tell the view we are done displaying the sequence
      */
-    void enableButtons();
+    void postSequence();
 
     /**
      * @brief Signals view to flash red light during sequence - only needed for connection to view
      */
     void flashColor(MemoryModel::Color color);
-
-    /**
-     * @brief Resets light memmory when user messes up
-     */
-    // void gameOver();
 
 };
 
