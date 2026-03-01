@@ -112,6 +112,9 @@ QPushButton:pressed {
     <property name="text">
      <string>test</string>
     </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
