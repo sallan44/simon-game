@@ -2,8 +2,6 @@
 #include "ui_mainwindow.h"
 #include <QTimer>
 
-//TODO: Hook up progress bar
-//TODO: Display game over message
 //TODO: Show score?
 //TODO: make look good
 //TODO: Add twist (audio?)
@@ -19,6 +17,7 @@ MainWindow::MainWindow(QWidget * parent)
     model = new MemoryModel();
     ui->progressBar->setRange(0,100);
     ui->progressBar->setValue(0);
+    ui->gameStateLabel->setText("");
 
     //starts first sequence when clicking start
     connect(ui->startButton,
@@ -30,6 +29,7 @@ MainWindow::MainWindow(QWidget * parent)
             &QPushButton::clicked,
             model,
             [this](){
+                ui->gameStateLabel->setText("");
                 ui->startButton->setDisabled(true);
             });
     connect(model,
@@ -115,6 +115,7 @@ void MainWindow::flashColor(MemoryModel::Color color) {
 }
 
 void MainWindow::handleGameOver(){
+    ui->gameStateLabel->setText("Game Over!");
     ui->progressBar->setValue(0);
     ui->startButton->setEnabled(true);
     ui->blueButton->setDisabled(true);
