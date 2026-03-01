@@ -48,12 +48,18 @@ private:
     //vector to store history of lights in sequence (first five hard-coded for now)
     std::vector<Color> lightUpOrder;
     //Stored index to compare user clicks
-    int index = 0;
-    int score = 0;
+    int index = 0; // used to track what step of the sequence the user is on
+    int score = 0; // how many rounds the user has suceeded
     int delay = 1000; // delay between flashes in milliseconds
     int sequenceStartDelay = 500; // delay before showing the next round's sequence
     int inputEnableDelay = 0; // delay after the last flash before listening
     State state = GAME_OVER;
+
+    // ----------------------------------------------------------------------------
+    // METHODS
+    // ----------------------------------------------------------------------------
+    void setProgressHelper();
+    void addToSequence();
 
 public slots:
 
@@ -92,6 +98,8 @@ signals:
      * @brief Signals view to flash red light during sequence - only needed for connection to view
      */
     void flashColor(MemoryModel::Color color);
+
+    void setProgress(int value);
 
 };
 

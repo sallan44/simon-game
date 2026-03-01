@@ -40,6 +40,5 @@ public slots:
 
 signals:
     void colorSelected(MemoryModel::Color color);
-
 };
 #endif // MAINWINDOW_H

@@ -3,6 +3,7 @@
 #include <QDebug>
 #include <cstdlib> // for random calls
 #include <ctime>   // for setting random seed based on time
+#include <cmath>
 
 // ----------------------------------------------------------------------------
 // CONSTRUCTORS
@@ -26,6 +27,7 @@ void MemoryModel::startGame(){
 void MemoryModel::handleInput(MemoryModel::Color color){
     qDebug() << "Color: " << color;
     if(state != State::LISTENING) return; // if we're not listening for input, then do nothing.
+    // if the user chose the wrong input
     if(lightUpOrder.at(index) != color) {
         state = State::GAME_OVER;
         emit gameOver();
@@ -34,20 +36,24 @@ void MemoryModel::handleInput(MemoryModel::Color color){
     }
     // if we've hit the end of the round, restart with new seq
     if(index == (int)lightUpOrder.size()-1) {
-        //add new random light to sequence
-        int randomNumber = std::rand() % 2;
-        qDebug() << "random number being pushed: " << randomNumber;
-        lightUpOrder.push_back(static_cast<Color>(randomNumber));
-
+        // Show the completed round before resetting progress for the next round.
+        setProgressHelper();
+        addToSequence();
         score++;
+        index = 0;
+        emit setProgress(0);
         playSequence();
+
+
     } 
-    else index++;
+    else {
+        setProgressHelper();
+        index++;
+    }
 }
 
 void MemoryModel::playSequence(){
     state = State::DISPLAYING_SEQUENCE;
-    index = 0;
     emit nextSequence();
     QTimer::singleShot(sequenceStartDelay, this, &MemoryModel::displaySequence);
 }
@@ -67,4 +73,19 @@ void MemoryModel::displaySequence(){
        state = State::LISTENING;
        emit postSequence();
     });
+}
+
+// ----------------------------------------------------------------------------
+// METHODS
+// ----------------------------------------------------------------------------
+void MemoryModel::setProgressHelper(){
+    double progress = std::round((static_cast<double>(index+1) / lightUpOrder.size()) * 100);
+    qDebug() << "Progress: " << progress;
+    emit setProgress(static_cast<int>(progress));
+}
+
+void MemoryModel::addToSequence(){
+    int randomNumber = std::rand() % 2;
+    qDebug() << "random number being pushed: " << randomNumber;
+    lightUpOrder.push_back(static_cast<Color>(randomNumber));
 }

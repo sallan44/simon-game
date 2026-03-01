@@ -1,2 +1,4 @@
 SimonGame/build/
-SimonGame/.qtcreator/
+SimonGame/.qtcreator/**
+SimonGame/.qtcreator/SimonGame.pro.user
+*.user

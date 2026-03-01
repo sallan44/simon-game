@@ -17,6 +17,8 @@ MainWindow::MainWindow(QWidget * parent)
     ui->redButton->setEnabled(false);
     ui->blueButton->setEnabled(false);
     model = new MemoryModel();
+    ui->progressBar->setRange(0,100);
+    ui->progressBar->setValue(0);
 
     //starts first sequence when clicking start
     connect(ui->startButton,
@@ -91,6 +93,13 @@ MainWindow::MainWindow(QWidget * parent)
             &MemoryModel::flashColor,
             this,
             &MainWindow::flashColor);
+
+    connect(model,
+            &MemoryModel::setProgress,
+            this,
+            [this](int value){
+                ui->progressBar->setValue(value);
+            });
 }
 
 void MainWindow::flashColor(MemoryModel::Color color) {
@@ -106,9 +115,14 @@ void MainWindow::flashColor(MemoryModel::Color color) {
 }
 
 void MainWindow::handleGameOver(){
+    ui->progressBar->setValue(0);
     ui->startButton->setEnabled(true);
     ui->blueButton->setDisabled(true);
     ui->redButton->setDisabled(true);
+}
+
+void setProgress(){
+
 }
 
 MainWindow::~MainWindow()
@@ -116,3 +130,4 @@ MainWindow::~MainWindow()
     delete ui;
     delete model;
 }
+
