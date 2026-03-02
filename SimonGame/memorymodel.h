@@ -3,7 +3,6 @@
 
 #include <vector>
 #include <QObject>
-#include <QSoundEffect>
 
 /**
  * @brief Stores memory for both light sequence and user clicks in Simon Game.
@@ -64,9 +63,6 @@ private:
 
     //current state of game
     State state = GAME_OVER;
-
-    QSoundEffect correctClickSound;
-    QSoundEffect wrongClickSound;
 
     // ----------------------------------------------------------------------------
     // METHODS

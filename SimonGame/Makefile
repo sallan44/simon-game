@@ -970,7 +970,9 @@ memorymodel.o: memorymodel.cpp memorymodel.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QTimer \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qtimer.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QDebug \
-		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qdebug.h
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qdebug.h \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QUrl \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qurl.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o memorymodel.o memorymodel.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 

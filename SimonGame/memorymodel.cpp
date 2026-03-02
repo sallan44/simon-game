@@ -4,24 +4,19 @@
 #include <cstdlib>
 #include <ctime>
 #include <cmath>
+#include <QUrl>
 
 // ----------------------------------------------------------------------------
 // CONSTRUCTORS
 // ----------------------------------------------------------------------------
 MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
     std::srand(std::time(nullptr));
-    correctClickSound.setSource(QUrl("/sounds/correct.wav"));
-    qDebug() << correctClickSound.isLoaded();
-    wrongClickSound.setSource(QUrl("qrc:/sounds/wrong.wav"));
-    correctClickSound.setVolume(0.5f);
-    wrongClickSound.setVolume(0.5f);
 }
 
 // ----------------------------------------------------------------------------
 // SLOTS
 // ----------------------------------------------------------------------------
 void MemoryModel::startGame(){
-    correctClickSound.play();
     lightUpOrder.clear();
     lightUpOrder.push_back(static_cast<Color>(std::rand() % 2));
     index = 0;
@@ -38,6 +33,7 @@ void MemoryModel::handleInput(MemoryModel::Color color){
         emit gameOver();
         return;
     }
+
     // if we've hit the end of the round, restart with new seq
     if(index == (int)lightUpOrder.size()-1) {
         // Show the completed round before resetting progress for the next round.
@@ -58,7 +54,7 @@ void MemoryModel::displaySequence(){
     emit nextSequence();
     state = State::DISPLAYING_SEQUENCE;
 
-    delay *= 0.90; //speeds up speed every round
+    delay *= 0.95; //speeds up speed every round
     int totalDelay = 0;
 
     for (Color light : lightUpOrder){
