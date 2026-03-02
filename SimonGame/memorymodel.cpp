@@ -1,8 +1,8 @@
 #include "memorymodel.h"
 #include <QTimer>
 #include <QDebug>
-#include <cstdlib> // for random calls
-#include <ctime>   // for setting random seed based on time
+#include <cstdlib>
+#include <ctime>
 #include <cmath>
 
 // ----------------------------------------------------------------------------
@@ -10,28 +10,32 @@
 // ----------------------------------------------------------------------------
 MemoryModel::MemoryModel(QObject * parent) : QObject{parent} {
     std::srand(std::time(nullptr));
+    correctClickSound.setSource(QUrl("/sounds/correct.wav"));
+    qDebug() << correctClickSound.isLoaded();
+    wrongClickSound.setSource(QUrl("qrc:/sounds/wrong.wav"));
+    correctClickSound.setVolume(0.5f);
+    wrongClickSound.setVolume(0.5f);
 }
 
 // ----------------------------------------------------------------------------
 // SLOTS
 // ----------------------------------------------------------------------------
 void MemoryModel::startGame(){
+    correctClickSound.play();
     lightUpOrder.clear();
     lightUpOrder.push_back(static_cast<Color>(std::rand() % 2));
     index = 0;
     score = 0;
-    state = State::GAME_OVER;
-    playSequence();
+    delay = 1000;
+    displaySequence();
 }
 
 void MemoryModel::handleInput(MemoryModel::Color color){
-    qDebug() << "Color: " << color;
     if(state != State::LISTENING) return; // if we're not listening for input, then do nothing.
     // if the user chose the wrong input
     if(lightUpOrder.at(index) != color) {
         state = State::GAME_OVER;
         emit gameOver();
-        qDebug() << "Game Over";
         return;
     }
     // if we've hit the end of the round, restart with new seq
@@ -41,10 +45,7 @@ void MemoryModel::handleInput(MemoryModel::Color color){
         addToSequence();
         score++;
         index = 0;
-        emit setProgress(0);
-        playSequence();
-
-
+        QTimer::singleShot(500, this, [this]() { displaySequence(); });
     } 
     else {
         setProgressHelper();
@@ -52,13 +53,12 @@ void MemoryModel::handleInput(MemoryModel::Color color){
     }
 }
 
-void MemoryModel::playSequence(){
-    state = State::DISPLAYING_SEQUENCE;
-    emit nextSequence();
-    QTimer::singleShot(sequenceStartDelay, this, &MemoryModel::displaySequence);
-}
-
 void MemoryModel::displaySequence(){
+    emit setProgress(0);
+    emit nextSequence();
+    state = State::DISPLAYING_SEQUENCE;
+
+    delay *= 0.90; //speeds up speed every round
     int totalDelay = 0;
 
     for (Color light : lightUpOrder){
@@ -68,11 +68,9 @@ void MemoryModel::displaySequence(){
         totalDelay += delay;
     }
 
-    QTimer::singleShot(totalDelay + inputEnableDelay, this, [this]() {
-       index = 0;
-       state = State::LISTENING;
-       emit postSequence();
-    });
+    index = 0;
+    state = State::LISTENING;
+    emit postSequence();
 }
 
 // ----------------------------------------------------------------------------
@@ -80,12 +78,10 @@ void MemoryModel::displaySequence(){
 // ----------------------------------------------------------------------------
 void MemoryModel::setProgressHelper(){
     double progress = std::round((static_cast<double>(index+1) / lightUpOrder.size()) * 100);
-    qDebug() << "Progress: " << progress;
     emit setProgress(static_cast<int>(progress));
 }
 
 void MemoryModel::addToSequence(){
     int randomNumber = std::rand() % 2;
-    qDebug() << "random number being pushed: " << randomNumber;
     lightUpOrder.push_back(static_cast<Color>(randomNumber));
 }
