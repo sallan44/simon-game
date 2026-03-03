@@ -117,7 +117,6 @@ MainWindow::MainWindow(QWidget * parent)
             &MemoryModel::successfulChoice,
             this,
             [this](){
-                qDebug() << "correct sound should play";
                 correctSound.play();
             });
 }
