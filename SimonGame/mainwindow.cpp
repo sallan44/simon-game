@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QTimer>
+#include <QSoundEffect>
 
 //TODO: make look good
 //TODO: Add twist (audio?)

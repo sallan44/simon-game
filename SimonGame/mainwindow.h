@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <memorymodel.h>
+#include <QSoundEffect>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -33,6 +34,7 @@ private:
 
     //Stores game model
     MemoryModel * model;
+    QSoundEffect bird_effect;
 
 public slots:
 
