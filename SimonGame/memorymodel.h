@@ -7,6 +7,8 @@
 /**
  * @brief Stores memory for both light sequence and user clicks in Simon Game.
  * Compares user's clicks when it's their turn and switches to game over screen upon messing up.
+ *
+ * @authors Sam Allan & Ian Smith
  */
 class MemoryModel : public QObject
 {
@@ -14,6 +16,7 @@ class MemoryModel : public QObject
 
 // redefined public as types need to be above anything that uses types such as lightUpOrder
 public:
+
     // ----------------------------------------------------------------------------
     // TYPES
     // ----------------------------------------------------------------------------
@@ -45,15 +48,35 @@ private:
     // ----------------------------------------------------------------------------
     // MEMBER VARIABLES
     // ----------------------------------------------------------------------------
+
     //vector to store history of lights in sequence (first five hard-coded for now)
     std::vector<Color> lightUpOrder;
-    //Stored index to compare user clicks
+
+    //Stored index to compare user clicks (used to track what step of the sequence the user is on)
     int index = 0;
+
+    //how many rounds the user has suceeded
     int score = 0;
-    int delay = 1000; // delay between flashes in milliseconds
-    int sequenceStartDelay = 500; // delay before showing the next round's sequence
-    int inputEnableDelay = 0; // delay after the last flash before listening
+
+    //delay between flashes in milliseconds
+    int delay = 1000;
+
+    //current state of game
     State state = GAME_OVER;
+
+    // ----------------------------------------------------------------------------
+    // METHODS
+    // ----------------------------------------------------------------------------
+
+    /**
+     * @brief Calculates user progress and calls signal for view to display it on screen
+     */
+    void setProgressHelper();
+
+    /**
+     * @brief Adds random color, represented by a value, to sequence memory for next round
+     */
+    void addToSequence();
 
 public slots:
 
@@ -69,29 +92,37 @@ public slots:
     void startGame();
 
     /**
-     * @brief Plays the current light sequence for a round.
+     * @brief Loops through memory and emits signals to display flashes on view, then sets to listening mode
      */
-    void playSequence();
-
     void displaySequence();
 
 signals:
+
+    /**
+     * @brief Tells main window that game is over and resets game settings and view
+     */
     void gameOver();
 
     /**
-     * @brief Tell the view that we are going to do the next sequence
+     * @brief Tells the view that we are going to do the next sequence and disables buttons for user
      */
     void nextSequence();
 
     /**
-     * @brief Tell the view we are done displaying the sequence
+     * @brief Tells the view we are done displaying the sequence
      */
     void postSequence();
 
     /**
-     * @brief Signals view to flash red light during sequence - only needed for connection to view
+     * @brief Tells view to flash red light during sequence (only needed for connection to view)
      */
     void flashColor(MemoryModel::Color color);
+
+    /**
+     * @brief setProgress Tells view to set the progress bar on the screen
+     * @param value The percentage of the bar we need after the user clicks
+     */
+    void setProgress(int value);
 
 };
 

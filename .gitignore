@@ -1,2 +1,6 @@
-SimonGame/build/
-SimonGame/.qtcreator/
+**/build
+**/*.user
+**/.qtcreator
+**/.DS_Store
+**/SimonGame.app
+**/*.o

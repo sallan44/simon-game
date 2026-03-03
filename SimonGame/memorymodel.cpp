@@ -1,8 +1,10 @@
 #include "memorymodel.h"
 #include <QTimer>
 #include <QDebug>
-#include <cstdlib> // for random calls
-#include <ctime>   // for setting random seed based on time
+#include <cstdlib>
+#include <ctime>
+#include <cmath>
+#include <QUrl>
 
 // ----------------------------------------------------------------------------
 // CONSTRUCTORS
@@ -19,40 +21,40 @@ void MemoryModel::startGame(){
     lightUpOrder.push_back(static_cast<Color>(std::rand() % 2));
     index = 0;
     score = 0;
-    state = State::GAME_OVER;
-    playSequence();
+    delay = 1000;
+    displaySequence();
 }
 
 void MemoryModel::handleInput(MemoryModel::Color color){
-    qDebug() << "Color: " << color;
     if(state != State::LISTENING) return; // if we're not listening for input, then do nothing.
+    // if the user chose the wrong input
     if(lightUpOrder.at(index) != color) {
         state = State::GAME_OVER;
         emit gameOver();
-        qDebug() << "Game Over";
         return;
     }
+
     // if we've hit the end of the round, restart with new seq
     if(index == (int)lightUpOrder.size()-1) {
-        //add new random light to sequence
-        int randomNumber = std::rand() % 2;
-        qDebug() << "random number being pushed: " << randomNumber;
-        lightUpOrder.push_back(static_cast<Color>(randomNumber));
-
+        // Show the completed round before resetting progress for the next round.
+        setProgressHelper();
+        addToSequence();
         score++;
-        playSequence();
+        index = 0;
+        QTimer::singleShot(500, this, [this]() { displaySequence(); });
     } 
-    else index++;
-}
-
-void MemoryModel::playSequence(){
-    state = State::DISPLAYING_SEQUENCE;
-    index = 0;
-    emit nextSequence();
-    QTimer::singleShot(sequenceStartDelay, this, &MemoryModel::displaySequence);
+    else {
+        setProgressHelper();
+        index++;
+    }
 }
 
 void MemoryModel::displaySequence(){
+    emit setProgress(0);
+    emit nextSequence();
+    state = State::DISPLAYING_SEQUENCE;
+
+    delay *= 0.95; //speeds up speed every round
     int totalDelay = 0;
 
     for (Color light : lightUpOrder){
@@ -62,9 +64,20 @@ void MemoryModel::displaySequence(){
         totalDelay += delay;
     }
 
-    QTimer::singleShot(totalDelay + inputEnableDelay, this, [this]() {
-       index = 0;
-       state = State::LISTENING;
-       emit postSequence();
-    });
+    index = 0;
+    state = State::LISTENING;
+    emit postSequence();
+}
+
+// ----------------------------------------------------------------------------
+// METHODS
+// ----------------------------------------------------------------------------
+void MemoryModel::setProgressHelper(){
+    double progress = std::round((static_cast<double>(index+1) / lightUpOrder.size()) * 100);
+    emit setProgress(static_cast<int>(progress));
+}
+
+void MemoryModel::addToSequence(){
+    int randomNumber = std::rand() % 2;
+    lightUpOrder.push_back(static_cast<Color>(randomNumber));
 }

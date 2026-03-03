@@ -11,6 +11,7 @@
 
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QProgressBar>
@@ -28,6 +29,7 @@ public:
     QPushButton *redButton;
     QProgressBar *progressBar;
     QPushButton *startButton;
+    QLabel *gameStateLabel;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -35,7 +37,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(800, 600);
+        MainWindow->resize(799, 601);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         blueButton = new QPushButton(centralwidget);
@@ -81,10 +83,15 @@ public:
         startButton = new QPushButton(centralwidget);
         startButton->setObjectName("startButton");
         startButton->setGeometry(QRect(280, 60, 231, 91));
+        gameStateLabel = new QLabel(centralwidget);
+        gameStateLabel->setObjectName("gameStateLabel");
+        gameStateLabel->setGeometry(QRect(230, 220, 331, 71));
+        gameStateLabel->setStyleSheet(QString::fromUtf8(""));
+        gameStateLabel->setAlignment(Qt::AlignmentFlag::AlignCenter);
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 800, 33));
+        menubar->setGeometry(QRect(0, 0, 799, 33));
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -101,6 +108,7 @@ public:
         blueButton->setText(QString());
         redButton->setText(QString());
         startButton->setText(QCoreApplication::translate("MainWindow", "Start", nullptr));
+        gameStateLabel->setText(QCoreApplication::translate("MainWindow", "test", nullptr));
     } // retranslateUi
 
 };

@@ -31,15 +31,28 @@ private:
 
     Ui::MainWindow *ui;
 
-    //Objects to store game model
+    //Stores game model
     MemoryModel * model;
 
 public slots:
+
+    /**
+     * @brief Flashes color on screen for specific delay
+     * @param color The colored button to flash upon calling this method
+     */
     void flashColor(MemoryModel::Color color);
+
+    /**
+     * @brief Resets current game and disables all buttons except the start button
+     */
     void handleGameOver();
 
 signals:
-    void colorSelected(MemoryModel::Color color);
 
+    /**
+     * @brief Tells model to call method(s) to handle the input of the user
+     * @param color The color of the button that the user clicked
+     */
+    void colorSelected(MemoryModel::Color color);
 };
 #endif // MAINWINDOW_H

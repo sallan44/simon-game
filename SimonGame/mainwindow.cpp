@@ -2,12 +2,8 @@
 #include "ui_mainwindow.h"
 #include <QTimer>
 
-//TODO: Hook up progress bar
-//TODO: Display game over message
-//TODO: Show score?
 //TODO: make look good
 //TODO: Add twist (audio?)
-//TODO: remove slight delay after displaying sequence and accepting input
 MainWindow::MainWindow(QWidget * parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -17,19 +13,26 @@ MainWindow::MainWindow(QWidget * parent)
     ui->redButton->setEnabled(false);
     ui->blueButton->setEnabled(false);
     model = new MemoryModel();
+    ui->progressBar->setRange(0,100);
+    ui->progressBar->setValue(0);
+    ui->gameStateLabel->setText("");
 
     //starts first sequence when clicking start
     connect(ui->startButton,
             &QPushButton::clicked,
             model,
             &MemoryModel::startGame);
-    // disable start button on press
+
+    // disables start button on press
     connect(ui->startButton,
             &QPushButton::clicked,
             model,
             [this](){
+                ui->gameStateLabel->setText("");
                 ui->startButton->setDisabled(true);
             });
+
+    //handles game ending
     connect(model,
             &MemoryModel::gameOver,
             this,
@@ -48,6 +51,7 @@ MainWindow::MainWindow(QWidget * parent)
             {
                 ui->redButton->setStyleSheet("background-color: yellow");
             });
+
     connect(ui->redButton,
             &QPushButton::released,
             this,
@@ -71,7 +75,7 @@ MainWindow::MainWindow(QWidget * parent)
                 emit colorSelected(MemoryModel::BLUE);
             });
 
-    //handles start of next sequence after user get it correct
+    //handles start of next sequence after correct user input
     connect(model,
             &MemoryModel::nextSequence,
             this,
@@ -79,6 +83,7 @@ MainWindow::MainWindow(QWidget * parent)
                 ui->redButton->setDisabled(true);
                 ui->blueButton->setDisabled(true);
             });
+
     connect(model,
             &MemoryModel::postSequence,
             this,
@@ -91,6 +96,13 @@ MainWindow::MainWindow(QWidget * parent)
             &MemoryModel::flashColor,
             this,
             &MainWindow::flashColor);
+
+    connect(model,
+            &MemoryModel::setProgress,
+            this,
+            [this](int value){
+                ui->progressBar->setValue(value);
+            });
 }
 
 void MainWindow::flashColor(MemoryModel::Color color) {
@@ -106,6 +118,11 @@ void MainWindow::flashColor(MemoryModel::Color color) {
 }
 
 void MainWindow::handleGameOver(){
+    QFont font = ui->gameStateLabel->font();
+    font.setPointSize(50);
+    ui->gameStateLabel->setFont(font);
+    ui->gameStateLabel->setText("Game Over!");
+    ui->progressBar->setValue(0);
     ui->startButton->setEnabled(true);
     ui->blueButton->setDisabled(true);
     ui->redButton->setDisabled(true);
@@ -116,3 +133,4 @@ MainWindow::~MainWindow()
     delete ui;
     delete model;
 }
+

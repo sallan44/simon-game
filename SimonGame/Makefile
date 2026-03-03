@@ -14,10 +14,10 @@ EQ            = =
 
 CC            = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
 CXX           = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
-DEFINES       = -DQT_QML_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB
+DEFINES       = -DQT_QML_DEBUG -DQT_WIDGETS_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -g $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -mmacosx-version-min=13 -Wall -Wextra $(DEFINES)
 CXXFLAGS      = -pipe -stdlib=libc++ -g -std=gnu++1z $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -mmacosx-version-min=13 -Wall -Wextra $(DEFINES)
-INCPATH       = -I. -I../../../Qt/6.10.2/macos/lib/QtWidgets.framework/Headers -I../../../Qt/6.10.2/macos/lib/QtGui.framework/Headers -I../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I../../../Qt/6.10.2/macos/mkspecs/macx-clang -F/Users/samuelallan/Qt/6.10.2/macos/lib
+INCPATH       = -I. -I../../../Qt/6.10.2/macos/lib/QtWidgets.framework/Headers -I../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers -I../../../Qt/6.10.2/macos/lib/QtGui.framework/Headers -I../../../Qt/6.10.2/macos/lib/QtNetwork.framework/Headers -I../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I../../../Qt/6.10.2/macos/mkspecs/macx-clang -F/Users/samuelallan/Qt/6.10.2/macos/lib
 QMAKE         = /Users/samuelallan/Qt/6.10.2/macos/bin/qmake
 DEL_FILE      = rm -f
 CHK_DIR_EXISTS= test -d
@@ -40,7 +40,7 @@ DISTNAME      = SimonGame1.0.0
 DISTDIR = /Users/samuelallan/CS3505/cs3505-assignment6-sallan44/SimonGame/.tmp/SimonGame1.0.0
 LINK          = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
 LFLAGS        = -stdlib=libc++ -headerpad_max_install_names $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -mmacosx-version-min=13 -Wl,-rpath,@executable_path/../Frameworks -Wl,-rpath,/Users/samuelallan/Qt/6.10.2/macos/lib
-LIBS          = $(SUBLIBS) -F/Users/samuelallan/Qt/6.10.2/macos/lib -framework QtWidgets -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework OpenGL   
+LIBS          = $(SUBLIBS) -F/Users/samuelallan/Qt/6.10.2/macos/lib -framework QtWidgets -framework QtMultimedia -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtNetwork -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework OpenGL   
 AR            = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar cq
 RANLIB        = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib -s
 SED           = sed
@@ -581,7 +581,9 @@ Makefile: SimonGame.pro ../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf .
 		../../../Qt/6.10.2/macos/mkspecs/features/lex.prf \
 		SimonGame.pro \
 		../../../Qt/6.10.2/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Resources/QtMultimedia.prl \
 		../../../Qt/6.10.2/macos/lib/QtGui.framework/Resources/QtGui.prl \
+		../../../Qt/6.10.2/macos/lib/QtNetwork.framework/Resources/QtNetwork.prl \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Resources/QtCore.prl
 	$(QMAKE) -o Makefile SimonGame.pro -spec macx-clang CONFIG+=debug CONFIG+=qml_debug
 ../../../Qt/6.10.2/macos/mkspecs/features/spec_pre.prf:
@@ -831,7 +833,9 @@ Makefile: SimonGame.pro ../../../Qt/6.10.2/macos/mkspecs/macx-clang/qmake.conf .
 ../../../Qt/6.10.2/macos/mkspecs/features/lex.prf:
 SimonGame.pro:
 ../../../Qt/6.10.2/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl:
+../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Resources/QtMultimedia.prl:
 ../../../Qt/6.10.2/macos/lib/QtGui.framework/Resources/QtGui.prl:
+../../../Qt/6.10.2/macos/lib/QtNetwork.framework/Resources/QtNetwork.prl:
 ../../../Qt/6.10.2/macos/lib/QtCore.framework/Resources/QtCore.prl:
 qmake: FORCE
 	@$(QMAKE) -o Makefile SimonGame.pro -spec macx-clang CONFIG+=debug CONFIG+=qml_debug
@@ -897,14 +901,18 @@ moc_mainwindow.cpp: mainwindow.h \
 		memorymodel.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QObject \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/QSoundEffect \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/qsoundeffect.h \
 		../../../Qt/6.10.2/macos/libexec/moc
-	/Users/samuelallan/Qt/6.10.2/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/samuelallan/Qt/6.10.2/macos/mkspecs/macx-clang -I/Users/samuelallan/CS3505/cs3505-assignment6-sallan44/SimonGame -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtWidgets.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtGui.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtCore.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/samuelallan/Qt/6.10.2/macos/lib mainwindow.h -o moc_mainwindow.cpp
+	/Users/samuelallan/Qt/6.10.2/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/samuelallan/Qt/6.10.2/macos/mkspecs/macx-clang -I/Users/samuelallan/CS3505/cs3505-assignment6-sallan44/SimonGame -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtWidgets.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtGui.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtNetwork.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtCore.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/samuelallan/Qt/6.10.2/macos/lib mainwindow.h -o moc_mainwindow.cpp
 
 moc_memorymodel.cpp: memorymodel.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QObject \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/QSoundEffect \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/qsoundeffect.h \
 		../../../Qt/6.10.2/macos/libexec/moc
-	/Users/samuelallan/Qt/6.10.2/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/samuelallan/Qt/6.10.2/macos/mkspecs/macx-clang -I/Users/samuelallan/CS3505/cs3505-assignment6-sallan44/SimonGame -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtWidgets.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtGui.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtCore.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/samuelallan/Qt/6.10.2/macos/lib memorymodel.h -o moc_memorymodel.cpp
+	/Users/samuelallan/Qt/6.10.2/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/samuelallan/Qt/6.10.2/macos/mkspecs/macx-clang -I/Users/samuelallan/CS3505/cs3505-assignment6-sallan44/SimonGame -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtWidgets.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtGui.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtNetwork.framework/Headers -I/Users/samuelallan/Qt/6.10.2/macos/lib/QtCore.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/samuelallan/Qt/6.10.2/macos/lib memorymodel.h -o moc_memorymodel.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -935,6 +943,8 @@ main.o: main.cpp mainwindow.h \
 		memorymodel.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QObject \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/QSoundEffect \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/qsoundeffect.h \
 		../../../Qt/6.10.2/macos/lib/QtWidgets.framework/Headers/QApplication \
 		../../../Qt/6.10.2/macos/lib/QtWidgets.framework/Headers/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o main.cpp
@@ -945,6 +955,8 @@ mainwindow.o: mainwindow.cpp mainwindow.h \
 		memorymodel.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QObject \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/QSoundEffect \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/qsoundeffect.h \
 		ui_mainwindow.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QTimer \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qtimer.h
@@ -952,7 +964,15 @@ mainwindow.o: mainwindow.cpp mainwindow.h \
 
 memorymodel.o: memorymodel.cpp memorymodel.h \
 		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QObject \
-		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qobject.h
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/QSoundEffect \
+		../../../Qt/6.10.2/macos/lib/QtMultimedia.framework/Headers/qsoundeffect.h \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QDebug \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qdebug.h \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/QUrl \
+		../../../Qt/6.10.2/macos/lib/QtCore.framework/Headers/qurl.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o memorymodel.o memorymodel.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 
