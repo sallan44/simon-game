@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <QObject>
+#include <QSoundEffect>
 
 /**
  * @brief Stores memory for both light sequence and user clicks in Simon Game.
@@ -123,6 +124,11 @@ signals:
      * @param value The percentage of the bar we need after the user clicks
      */
     void setProgress(int value);
+
+    /**
+     * @brief successfulChoice Tells view that the user clicked the correct color to emit a sound effect
+     */
+    void successfulChoice();
 
 };
 

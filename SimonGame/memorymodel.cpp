@@ -34,6 +34,8 @@ void MemoryModel::handleInput(MemoryModel::Color color){
         return;
     }
 
+    emit successfulChoice();
+
     // if we've hit the end of the round, restart with new seq
     if(index == (int)lightUpOrder.size()-1) {
         // Show the completed round before resetting progress for the next round.

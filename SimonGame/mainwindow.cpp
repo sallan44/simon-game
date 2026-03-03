@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 #include <QTimer>
 #include <QSoundEffect>
+#include <QUrl>
 
 //TODO: make look good
 //TODO: Add twist (audio?)
@@ -17,6 +18,13 @@ MainWindow::MainWindow(QWidget * parent)
     ui->progressBar->setRange(0,100);
     ui->progressBar->setValue(0);
     ui->gameStateLabel->setText("");
+
+    // setup audio for endgame
+    wrongSound.setSource(QUrl("qrc:/sounds/wrong.wav"));
+    wrongSound.setVolume(1.0);
+    // setup audio for correct choices
+    correctSound.setSource(QUrl("qrc:/sounds/correct.wav"));
+    correctSound.setVolume(1.0);
 
     //starts first sequence when clicking start
     connect(ui->startButton,
@@ -104,6 +112,14 @@ MainWindow::MainWindow(QWidget * parent)
             [this](int value){
                 ui->progressBar->setValue(value);
             });
+
+    connect(model,
+            &MemoryModel::successfulChoice,
+            this,
+            [this](){
+                qDebug() << "correct sound should play";
+                correctSound.play();
+            });
 }
 
 void MainWindow::flashColor(MemoryModel::Color color) {
@@ -127,6 +143,7 @@ void MainWindow::handleGameOver(){
     ui->startButton->setEnabled(true);
     ui->blueButton->setDisabled(true);
     ui->redButton->setDisabled(true);
+    wrongSound.play();
 }
 
 MainWindow::~MainWindow()
